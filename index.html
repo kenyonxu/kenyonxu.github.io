@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>牵星工作室 · Starweave Studio</title>
+<style>
+  :root {
+    --bg: #1a1b26;
+    --card: #24253a;
+    --text: #c0caf5;
+    --dim: #a9b1d6;
+    --gold: #e0af68;
+    --cyan: #7dcfff;
+    --purple: #9d7cd8;
+    --radius: 12px;
+  }
+  * { margin:0;padding:0;box-sizing:border-box }
+  body { background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6 }
+  .bg-stars { position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0 }
+  .container { max-width:800px;margin:0 auto;padding:80px 24px;position:relative;z-index:1 }
+  /* Hero */
+  .hero { text-align:center;margin-bottom:64px }
+  .hero h1 { font-size:48px;font-weight:900;background:linear-gradient(135deg,var(--gold),#f7c948);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px }
+  .hero .sub { font-size:20px;color:var(--dim);margin-bottom:24px }
+  .hero .tagline { font-size:18px;color:var(--text);max-width:500px;margin:0 auto;line-height:1.8 }
+  .gold-line { width:60px;height:2px;background:var(--gold);margin:32px auto;border-radius:1px }
+  /* Cards */
+  .section-title { font-size:14px;text-transform:uppercase;letter-spacing:.15em;color:var(--gold);margin-bottom:20px }
+  .grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:48px }
+  .card { background:var(--card);border-radius:var(--radius);padding:24px;border:1px solid rgba(255,255,255,.05);transition:border-color .2s }
+  .card:hover { border-color:var(--gold) }
+  .card h3 { font-size:16px;margin-bottom:8px }
+  .card p { font-size:14px;color:var(--dim);margin-bottom:12px }
+  .card .tag { display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;background:rgba(224,175,104,.12);color:var(--gold);margin-right:6px;margin-bottom:4px }
+  .card .tag.cyan { background:rgba(125,207,255,.12);color:var(--cyan) }
+  .card .tag.purple { background:rgba(157,124,216,.12);color:var(--purple) }
+  /* Links */
+  .links { display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:48px }
+  .links a { color:var(--text);text-decoration:none;padding:10px 20px;border-radius:var(--radius);background:var(--card);border:1px solid rgba(255,255,255,.05);font-size:14px;transition:all .2s }
+  .links a:hover { border-color:var(--gold);color:var(--gold) }
+  /* Blog */
+  .post { background:var(--card);border-radius:var(--radius);padding:20px 24px;border:1px solid rgba(255,255,255,.05);margin-bottom:12px }
+  .post:hover { border-color:var(--cyan) }
+  .post .date { font-size:12px;color:var(--dim);margin-bottom:4px }
+  .post h4 { font-size:16px;margin-bottom:4px }
+  .post p { font-size:14px;color:var(--dim) }
+  .post a { color:var(--text);text-decoration:none }
+  /* Footer */
+  footer { text-align:center;color:var(--dim);font-size:12px;margin-top:64px;padding-top:32px;border-top:1px solid rgba(255,255,255,.05) }
+  footer .heart { color:var(--gold) }
+  /* Responsive */
+  @media(max-width:600px){ .hero h1{font-size:36px} .container{padding:48px 16px} .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<canvas class="bg-stars" id="stars"></canvas>
+
+<div class="container">
+  <!-- Hero -->
+  <div class="hero">
+    <h1>牵星工作室</h1>
+    <div class="sub">Starweave Studio</div>
+    <div class="gold-line"></div>
+    <p class="tagline">牵线织星——让游戏开发更快，让 NPC 拥有独立灵魂，让每个玩家的故事都是唯一的。</p>
+  </div>
+
+  <!-- Projects -->
+  <div class="section-title">✦ 项目</div>
+  <div class="grid">
+    <div class="card">
+      <h3>🎭 Hermes Persona</h3>
+      <p>Agent 人格化引擎——让 AI 角色拥有独立的人格、记忆和表达风格。开源、可配置、零 token 转译。</p>
+      <span class="tag">v1.0</span><span class="tag cyan">开源</span><span class="tag purple">Python</span>
+    </div>
+    <div class="card">
+      <h3>🎼 Clef Midi</h3>
+      <p>Godot MIDI 音乐作曲插件。7 Agent 协作作曲系统 + 钢琴卷帘编辑器，免费上架 Asset Store。</p>
+      <span class="tag">Godot</span><span class="tag cyan">免费</span>
+    </div>
+    <div class="card">
+      <h3>🎵 Ace Music Studio</h3>
+      <p>AI 音乐生成工具。多风格、多乐器编排，降低独立开发者音乐制作门槛。</p>
+      <span class="tag">AI</span><span class="tag purple">即将发布</span>
+    </div>
+    <div class="card">
+      <h3>🧶 世缘录</h3>
+      <p>次世代叙事引擎。让每个玩家的故事都不一样——NPC 拥有独立记忆、人格和命运线。</p>
+      <span class="tag">叙事引擎</span><span class="tag purple">开发中</span>
+    </div>
+  </div>
+
+  <!-- Links -->
+  <div class="section-title">✦ 找到我们</div>
+  <div class="links">
+    <a href="https://github.com/kenyonxu/hermes-persona" target="_blank">🐙 GitHub</a>
+    <a href="https://kenyonxu.itch.io" target="_blank">🎮 itch.io</a>
+    <a href="https://indienova.com" target="_blank">🏕️ IndieNova</a>
+    <a href="https://afdian.com" target="_blank">⚡ 爱发电</a>
+    <a href="#" target="_blank">💬 Discord</a>
+  </div>
+
+  <!-- Blog -->
+  <div class="section-title">✦ 文章</div>
+  <div class="post">
+    <a href="#"><div class="date">2026-05-23</div>
+    <h4>金织从奥赫玛应召而来：如何让你的 Hermes Agent 拥有阿格莱雅的人格</h4>
+    <p>用星穹铁道的阿格莱雅举例，手把手走一遍从人设资料到 v1.0 六大模块的完整转化。</p></a>
+  </div>
+  <div class="post">
+    <a href="#"><div class="date">2026-05-17</div>
+    <h4>你的 AI Agent 每次重启都变回陌生人？——hermes-persona 人格化插件介绍</h4>
+    <p>五层人格架构、表达向量、注入转译——让 Agent 不再失忆。</p></a>
+  </div>
+
+  <footer>
+    <p>Made with <span class="heart">♥</span> by 牵星工作室 · Starweave Studio</p>
+    <p style="margin-top:4px">© 2026 徐凯 (Kenyon Xu)</p>
+  </footer>
+</div>
+
+<script>
+// Tiny starfield
+const c=document.getElementById('stars'),ctx=c.getContext('2d');
+let w,h,stars=[];
+function resize(){w=c.width=window.innerWidth;h=c.height=window.innerHeight}
+resize();window.addEventListener('resize',resize);
+for(let i=0;i<80;i++)stars.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.5,o:Math.random(),s:Math.random()*.005+.002});
+function draw(){
+  ctx.clearRect(0,0,w,h);
+  stars.forEach(s=>{
+    s.o+=s.s;if(s.o>1||s.o<0)s.s*=-1;
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(224,175,104,${s.o*.4})`;ctx.fill();
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
